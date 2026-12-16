@@ -1,1 +1,435 @@
-/* replay region: see DESIGN.md. */
+/* 06 replay: controls, hyetograph scrubber, results and the report ledger (DESIGN.md). */
+
+.wl-replay {
+  --hy-thumb: 12px;
+  --hy-gutter: 28px;
+}
+
+/* Control row: event | play | speed, ruled like the title block. */
+.wl-rp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: var(--hair);
+}
+
+.wl-rp-event {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 160px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.wl-rp-event select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.wl-rp-transport {
+  display: flex;
+}
+
+.wl-rp-transport > button + button {
+  margin-left: -1px;
+}
+
+.wl-rp-play {
+  min-width: 76px;
+}
+
+.wl-rp-speed {
+  min-width: 44px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* Hyetograph: y labels in a gutter, the plot (SVG + range input) beside them. */
+.wl-rp-chart {
+  padding: var(--sp-3) var(--sp-4) var(--sp-2);
+}
+
+.wl-hy {
+  display: grid;
+  grid-template-columns: var(--hy-gutter) minmax(0, 1fr);
+  grid-template-areas:
+    'axis plot'
+    '. times';
+}
+
+.wl-hy-axis {
+  grid-area: axis;
+  position: relative;
+  height: var(--hy-h);
+  border-right: var(--hair);
+}
+
+.wl-hy-axis span {
+  position: absolute;
+  right: var(--sp-1);
+  transform: translateY(-50%);
+  font-size: var(--fs-1);
+  line-height: 1;
+  color: var(--ink-3);
+}
+
+.wl-hy-plot {
+  grid-area: plot;
+  position: relative;
+  height: var(--hy-h);
+  min-width: 0;
+}
+
+.wl-hy-svg {
+  display: block;
+  overflow: visible;
+}
+
+.wl-hy-ref {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.wl-hy-ref-half {
+  stroke-dasharray: 2 3;
+}
+
+.wl-hy-bar {
+  fill: var(--rule-strong);
+  transition: fill var(--dur) linear;
+}
+
+.wl-hy-bar-past {
+  fill: var(--ink);
+}
+
+.wl-hy-hour {
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+.wl-hy-base {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.wl-hy-report {
+  stroke: var(--report);
+  stroke-width: 2;
+  opacity: 0.35;
+  transition: opacity var(--dur) linear;
+}
+
+.wl-hy-report-passed {
+  opacity: 1;
+}
+
+.wl-hy-cursor {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.wl-hy-times {
+  grid-area: times;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 2px;
+  font-size: var(--fs-1);
+  color: var(--ink-3);
+}
+
+/* The range input lies over the chart. Inset by half a bar minus half the thumb, so
+   the thumb centre for value i is the centre of bar i: (i + 0.5) x width / n. */
+.wl-hy-input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% / (2 * var(--hy-n)) - var(--hy-thumb) / 2);
+  right: calc(100% / (2 * var(--hy-n)) - var(--hy-thumb) / 2);
+  width: auto;
+  max-width: none;
+  height: var(--hy-h);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.wl-hy-input:focus {
+  outline: none;
+}
+
+.wl-hy-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.wl-hy-input::-webkit-slider-runnable-track {
+  height: var(--hy-h);
+  background: transparent;
+  border: 0;
+}
+
+.wl-hy-input::-moz-range-track {
+  height: var(--hy-h);
+  background: transparent;
+  border: 0;
+}
+
+.wl-hy-input::-moz-range-progress {
+  background: transparent;
+}
+
+/* Thumb: transparent full-height column whose foot is a square accent block, the
+   base of the cursor needle drawn in the SVG. */
+.wl-hy-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--hy-thumb);
+  height: var(--hy-h);
+  margin-top: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 10px solid var(--accent);
+  border-radius: 0;
+  cursor: ew-resize;
+}
+
+.wl-hy-input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--hy-thumb);
+  height: var(--hy-h);
+  background: transparent;
+  border: 0;
+  border-bottom: 10px solid var(--accent);
+  border-radius: 0;
+  cursor: ew-resize;
+}
+
+/* Readout and legend under the chart. */
+.wl-rp-under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-4);
+  margin-top: var(--sp-2);
+  padding-left: var(--hy-gutter);
+}
+
+.wl-rp-readout {
+  font-size: var(--fs-3);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.wl-rp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+}
+
+.wl-rp-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.wl-sw {
+  display: inline-block;
+  flex: none;
+  height: 10px;
+}
+
+.wl-sw-bar {
+  width: 8px;
+  background: var(--ink);
+}
+
+.wl-sw-tick {
+  width: 2px;
+  background: var(--report);
+}
+
+/* Results: a ruled row of four cells, small-caps label over a large mono value. */
+.wl-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: var(--hair);
+}
+
+.wl-metrics > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-1);
+  padding: var(--sp-2) var(--sp-4);
+  min-width: 0;
+}
+
+.wl-metrics > div + div {
+  border-left: var(--hair);
+}
+
+.wl-metrics dd {
+  font-size: var(--fs-5);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.wl-rp-caveat {
+  padding: 0 var(--sp-4) var(--sp-2);
+  font-size: var(--fs-1);
+  color: var(--ink-3);
+}
+
+/* Report ledger. */
+.wl-rp-reports {
+  border-top: var(--hair);
+}
+
+.wl-rp-reports-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4) var(--sp-1);
+}
+
+.wl-rp-reports-head .wl-num {
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+}
+
+.wl-rp-none {
+  padding: var(--sp-1) var(--sp-4) var(--sp-3);
+  font-size: var(--fs-2);
+  color: var(--ink-3);
+}
+
+.wl-callouts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'time name src'
+    'lead lead lead'
+    'note note note';
+  align-items: baseline;
+  column-gap: var(--sp-3);
+  row-gap: 2px;
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);
+  border-top: var(--hair);
+  font-size: var(--fs-2);
+}
+
+.wl-co-time {
+  grid-area: time;
+  color: var(--ink-2);
+}
+
+.wl-co-name {
+  grid-area: name;
+  font-size: var(--fs-3);
+  font-weight: 600;
+  min-width: 0;
+}
+
+.wl-co-lead {
+  grid-area: lead;
+  color: var(--ink);
+}
+
+.wl-co-miss {
+  color: var(--ink-2);
+}
+
+.wl-co-note {
+  grid-area: note;
+  color: var(--ink-2);
+}
+
+.wl-co-src {
+  grid-area: src;
+  font-size: var(--fs-2);
+}
+
+/* Under the map the region must stay short: the report ledger becomes a column on the
+   right that takes the height of the chart column (contain: size keeps it from
+   growing the rows) and scrolls on its own. */
+@media (min-width: 900px) {
+  .wl-replay {
+    --rp-side: 300px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--rp-side);
+    grid-template-areas:
+      'head head'
+      'controls side'
+      'chart side'
+      'metrics side';
+  }
+
+  .wl-replay > .wl-sec-head {
+    grid-area: head;
+  }
+  .wl-rp-controls {
+    grid-area: controls;
+  }
+  .wl-rp-chart {
+    grid-area: chart;
+  }
+  .wl-metrics {
+    grid-area: metrics;
+  }
+
+  .wl-rp-reports {
+    grid-area: side;
+    border-top: 0;
+    border-left: var(--hair);
+    contain: size;
+    overflow-y: auto;
+  }
+
+  .wl-rp-event {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+}
+
+@media (min-width: 1280px) {
+  .wl-replay {
+    --rp-side: 360px;
+  }
+}
+
+@media (max-width: 599px) {
+  .wl-replay {
+    --hy-gutter: 24px;
+  }
+
+  .wl-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wl-metrics > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .wl-metrics > div:nth-child(n + 3) {
+    border-top: var(--hair);
+  }
+}
