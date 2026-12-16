@@ -1,29 +1,11 @@
+import type { ReactNode } from 'react'
 import type { Hotspot, SnapshotHotspot } from '../types/contract'
-import { formatIstTime, formatScore, relativePeak } from '../lib/format'
+import { formatIstTime, relativePeak } from '../lib/format'
+import { Gauge } from './Gauge'
 import type { Lang } from './HotspotList'
 import { LevelChip } from './LevelChip'
-
-function Bar({ label, value, detail }: { label: string; value: number; detail?: string }) {
-  return (
-    <div className="wl-bar">
-      <div className="wl-bar-head">
-        <span>{label}</span>
-        <span>{formatScore(value)}</span>
-      </div>
-      <div
-        className="wl-bar-track"
-        role="meter"
-        aria-label={label}
-        aria-valuemin={0}
-        aria-valuemax={1}
-        aria-valuenow={value}
-      >
-        <div className="wl-bar-fill" style={{ width: `${Math.round(value * 100)}%` }} />
-      </div>
-      {detail && <div className="wl-bar-detail">{detail}</div>}
-    </div>
-  )
-}
+import { score3 } from './num'
+import { SectionHead } from './SectionHead'
 
 export type AlertState =
   | { kind: 'idle' }
@@ -41,66 +23,151 @@ interface Props {
   alert: AlertState
 }
 
+function Term({ value, label }: { value: ReactNode; label: string }) {
+  return (
+    <span className="wl-term">
+      <span className="wl-term-v">{value}</span>
+      <span className="wl-term-k wl-label">{label}</span>
+    </span>
+  )
+}
+
+const Op = ({ children }: { children: string }) => <span className="wl-op wl-num">{children}</span>
+
+// 05 DETAIL: one hotspot, its worked risk sum, the factor gauges, advice and the alert.
 export function DetailPanel({ hotspot, score, asOf, lang, onClose, onSendAlert, alert }: Props) {
   const canAlert = score.level === 'HIGH' || score.level === 'CRITICAL'
   const hi = lang === 'hi'
   return (
     <section className="wl-detail" aria-labelledby="wl-detail-title">
-      <header className="wl-detail-head">
-        <h2 id="wl-detail-title" lang={lang}>
+      <SectionHead
+        num="05"
+        title="Detail"
+        as="div"
+        aside={
+          <button type="button" className="wl-link wl-detail-close" onClick={onClose}>
+            Close
+          </button>
+        }
+      />
+
+      <div className="wl-detail-id">
+        <h2 id="wl-detail-title" className="wl-detail-name" lang={lang}>
           {hi ? hotspot.name_hi : hotspot.name_en}
         </h2>
-        <button type="button" className="wl-link" onClick={onClose}>
-          Close
-        </button>
-      </header>
-      <p className="wl-detail-summary">
-        <LevelChip level={score.level} /> risk {formatScore(score.risk)} · rank {score.rank} · peak{' '}
-        {score.peak_at ? `${formatIstTime(score.peak_at)} (${relativePeak(score.peak_at, asOf)})` : 'none forecast'}
-      </p>
+        <p className="wl-detail-ref">
+          <span className="wl-num">{hotspot.hotspot_id}</span>
+          <span className="wl-label">{hotspot.site_type}</span>
+          {hotspot.ward && <span className="wl-label">{hotspot.ward}</span>}
+        </p>
+      </div>
 
-      <h3>Why this level?</h3>
-      <p className="wl-explain">
-        Risk = rain trigger {formatScore(score.rain_trigger)} × susceptibility {formatScore(score.susceptibility)}
-      </p>
-      <Bar
-        label="Rain trigger"
-        value={score.rain_trigger}
-        detail={`${score.intensity_mm_h} mm/h forecast peak · ${score.rain_24h_mm} mm in last 24 h · effective ${score.effective_intensity_mm_h} mm/h`}
-      />
-      <Bar
-        label="Flood history"
-        value={hotspot.factors.history}
-        detail={`${hotspot.flood_seasons} of the last monsoon seasons with reports`}
-      />
-      <Bar
-        label="Low-lying"
-        value={hotspot.factors.low_lying}
-        detail={`${hotspot.relative_depth_m} m below its surroundings`}
-      />
-      <Bar
-        label="Catchment"
-        value={hotspot.factors.catchment}
-        detail={`${hotspot.catchment_km2} km² drains here`}
-      />
+      <dl className="wl-detail-fields">
+        <div className="wl-field">
+          <dt className="wl-label">Level</dt>
+          <dd>
+            <LevelChip level={score.level} />
+          </dd>
+        </div>
+        <div className="wl-field">
+          <dt className="wl-label">Rank</dt>
+          <dd className="wl-num">{score.rank}</dd>
+        </div>
+        <div className="wl-field">
+          <dt className="wl-label">Risk</dt>
+          <dd className="wl-num">{score3(score.risk)}</dd>
+        </div>
+        <div className="wl-field wl-field-wide">
+          <dt className="wl-label">Peak</dt>
+          <dd className="wl-num">
+            {score.peak_at ? (
+              <>
+                {formatIstTime(score.peak_at)}
+                <span className="wl-field-sub"> · {relativePeak(score.peak_at, asOf)}</span>
+              </>
+            ) : (
+              'none forecast'
+            )}
+          </dd>
+        </div>
+      </dl>
 
-      <h3>{hi ? 'बचें' : 'Avoid'}</h3>
-      <p lang={lang}>{hi ? hotspot.avoid_hi : hotspot.avoid_en}</p>
-      <h3>{hi ? 'वैकल्पिक मार्ग' : 'Diversion'}</h3>
-      <p lang={lang}>{hi ? hotspot.diversion_hi : hotspot.diversion_en}</p>
+      <div className="wl-detail-block">
+        <h3 className="wl-label wl-detail-sub">Why this level</h3>
+        <p className="wl-formula">
+          <Term value={<span className="wl-num">{score3(score.rain_trigger)}</span>} label="Rain trigger" />
+          <Op>×</Op>
+          <Term value={<span className="wl-num">{score3(score.susceptibility)}</span>} label="Susceptibility" />
+          <Op>=</Op>
+          <Term value={<span className="wl-num">{score3(score.risk)}</span>} label="Risk" />
+          <Op>→</Op>
+          <Term value={<LevelChip level={score.level} size="lg" />} label="Level" />
+        </p>
 
-      <div className="wl-alert">
-        <button
-          type="button"
-          className="wl-primary"
-          disabled={!canAlert || alert.kind === 'sending'}
-          onClick={onSendAlert}
-        >
-          {alert.kind === 'sending' ? 'Sending…' : 'Send alert'}
-        </button>
-        {!canAlert && <p className="wl-hint">Alerts can be sent at HIGH or CRITICAL.</p>}
+        <div className="wl-gauges">
+          <Gauge
+            label="Rain trigger"
+            value={score.rain_trigger}
+            refs
+            detail={`${score.intensity_mm_h} mm/h forecast peak · ${score.rain_24h_mm} mm in last 24 h · effective ${score.effective_intensity_mm_h} mm/h`}
+          />
+          <Gauge
+            label="Susceptibility"
+            value={score.susceptibility}
+            detail="from flood history, low-lying ground and catchment"
+          />
+          <div className="wl-gauges-sub">
+            <Gauge
+              sub
+              label="Flood history"
+              value={hotspot.factors.history}
+              detail={`${hotspot.flood_seasons} of the last monsoon seasons with reports`}
+            />
+            <Gauge
+              sub
+              label="Low-lying"
+              value={hotspot.factors.low_lying}
+              detail={`${hotspot.relative_depth_m} m below its surroundings`}
+            />
+            <Gauge
+              sub
+              label="Catchment"
+              value={hotspot.factors.catchment}
+              detail={`${hotspot.catchment_km2} km² drains here`}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="wl-detail-block wl-detail-advice">
+        <div>
+          <h3 className="wl-label wl-detail-sub" lang={lang}>
+            {hi ? 'बचें' : 'Avoid'}
+          </h3>
+          <p lang={lang}>{hi ? hotspot.avoid_hi : hotspot.avoid_en}</p>
+        </div>
+        <div>
+          <h3 className="wl-label wl-detail-sub" lang={lang}>
+            {hi ? 'वैकल्पिक मार्ग' : 'Diversion'}
+          </h3>
+          <p lang={lang}>{hi ? hotspot.diversion_hi : hotspot.diversion_en}</p>
+        </div>
+      </div>
+
+      <div className="wl-detail-block wl-alert">
+        <div className="wl-alert-row">
+          <button
+            type="button"
+            className="wl-primary"
+            disabled={!canAlert || alert.kind === 'sending'}
+            onClick={onSendAlert}
+          >
+            {alert.kind === 'sending' ? 'Sending…' : 'Send alert'}
+          </button>
+          {!canAlert && <p className="wl-hint">Alerts can be sent at HIGH or CRITICAL.</p>}
+        </div>
         {alert.kind === 'sent' && (
-          <p role="status" className="wl-hint">
+          <p role="status" className="wl-alert-sent" lang={lang}>
             {alert.duplicate ? 'Already sent in the last 30 minutes: ' : 'Sent: '}
             {alert.text}
           </p>
@@ -112,10 +179,10 @@ export function DetailPanel({ hotspot, score, asOf, lang, onClose, onSendAlert, 
         )}
       </div>
 
-      <p className="wl-sources">
-        Sources:{' '}
+      <p className="wl-detail-block wl-sources">
+        <span className="wl-label">Sources</span>
         {hotspot.sources.map((s, i) => (
-          <a key={s} href={s} target="_blank" rel="noreferrer">
+          <a key={s} className="wl-num" href={s} target="_blank" rel="noreferrer">
             [{i + 1}]
           </a>
         ))}

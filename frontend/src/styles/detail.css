@@ -1,1 +1,349 @@
-/* detail region: see DESIGN.md. */
+/* 05 DETAIL: worked risk sum, staff-gauge bars, advice and the alert (DESIGN.md). */
+
+.wl-detail {
+  container-type: inline-size;
+}
+
+.wl-detail .wl-sec-head {
+  align-items: center;
+  padding-top: var(--sp-1);
+  padding-bottom: var(--sp-1);
+}
+
+.wl-detail-close {
+  margin-right: calc(var(--sp-2) * -1);
+}
+
+/* Name and reference. */
+.wl-detail-id {
+  padding: var(--sp-3) var(--sp-4) var(--sp-2);
+}
+
+.wl-detail-name {
+  font-size: var(--fs-4);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.wl-detail-ref {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+  margin-top: var(--sp-1);
+}
+.wl-detail-ref .wl-num {
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+}
+
+/* Summary fields: label over value, divided by hairlines, like the title block. */
+.wl-detail-fields {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: var(--hair);
+}
+
+.wl-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-1);
+  padding: var(--sp-2) var(--sp-3);
+  border-left: var(--hair);
+}
+.wl-field:first-child {
+  border-left: 0;
+  padding-left: var(--sp-4);
+}
+.wl-field-wide {
+  flex: 1;
+}
+
+.wl-field dd {
+  font-size: var(--fs-3);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.wl-field-sub {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+/* Blocks inside the panel. */
+.wl-detail-block {
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  border-top: var(--hair);
+}
+
+.wl-detail-sub {
+  margin-bottom: var(--sp-2);
+}
+
+/* Worked sum: 0.640 × 0.815 = 0.522 → HIGH, with labels under each term. */
+.wl-formula {
+  --term-h: calc(var(--fs-4) * 1.4);
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--sp-2);
+  padding-bottom: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  border-bottom: var(--hair);
+}
+
+.wl-term {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.wl-term-v {
+  display: flex;
+  align-items: center;
+  height: var(--term-h);
+  font-size: var(--fs-4);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.wl-term-k {
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.wl-op {
+  display: flex;
+  align-items: center;
+  height: var(--term-h);
+  font-size: var(--fs-4);
+  line-height: 1;
+  color: var(--ink-3);
+}
+
+/* Staff-gauge bars. */
+.wl-gauges {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.wl-gauge {
+  --track-h: 12px;
+  --ref-h: calc(var(--fs-1) * 1.5);
+}
+
+.wl-gauge-name {
+  margin-bottom: var(--sp-1);
+  color: var(--ink);
+}
+
+.wl-gauge-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--fs-3) * 3.4);
+  column-gap: var(--sp-3);
+  align-items: start;
+}
+
+.wl-gauge-scale {
+  position: relative;
+  min-width: 0;
+}
+
+.wl-gauge-track {
+  position: relative;
+  height: var(--track-h);
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+}
+
+.wl-gauge-fill {
+  height: 100%;
+  background: var(--ink);
+}
+
+.wl-gauge-ticks {
+  display: block;
+  overflow: visible;
+  shape-rendering: crispEdges;
+}
+
+.wl-tick {
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+.wl-tick-major {
+  stroke: var(--ink-2);
+}
+
+.wl-gauge-nums {
+  position: relative;
+  height: calc(var(--fs-1) * 1.4);
+  font-size: var(--fs-1);
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+.wl-gauge-nums span {
+  position: absolute;
+  top: 0;
+}
+.wl-gauge-nums span:nth-child(1) {
+  left: 0;
+}
+.wl-gauge-nums span:nth-child(2) {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.wl-gauge-nums span:nth-child(3) {
+  right: 0;
+}
+
+.wl-gauge-val {
+  font-size: var(--fs-3);
+  font-weight: 600;
+  line-height: var(--track-h);
+  text-align: right;
+  color: var(--ink);
+}
+
+/* I0 and I1 reference marks at the ends of the rain-trigger scale (no numbers: the
+   UI never hard-codes thresholds). */
+.wl-gauge-refmarks {
+  position: relative;
+  height: var(--ref-h);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  color: var(--ink);
+}
+.wl-gauge-ref {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1;
+  padding: 0 var(--sp-1);
+}
+.wl-gauge-ref-0 {
+  left: 0;
+  border-left: 1px solid var(--ink);
+}
+.wl-gauge-ref-1 {
+  right: 0;
+  border-right: 1px solid var(--ink);
+}
+.wl-gauge-refs .wl-gauge-val {
+  margin-top: var(--ref-h);
+}
+
+.wl-gauge-detail {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-1);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* The three susceptibility factors, set in under their sum. */
+.wl-gauges-sub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin-top: calc(var(--sp-2) * -1);
+  padding-left: var(--sp-4);
+  border-left: var(--hair);
+}
+.wl-gauge-sub {
+  --track-h: 8px;
+}
+.wl-gauge-sub .wl-gauge-name {
+  color: var(--ink-3);
+}
+.wl-gauge-sub .wl-gauge-val {
+  font-size: var(--fs-2);
+  font-weight: 500;
+}
+
+/* Advice. */
+.wl-detail-advice {
+  display: grid;
+  gap: var(--sp-3);
+}
+.wl-detail-advice p {
+  font-size: var(--fs-2);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Alert. */
+.wl-alert-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.wl-alert .wl-primary {
+  min-height: 36px;
+  padding: var(--sp-1) var(--sp-4);
+}
+
+.wl-alert-sent {
+  margin-top: var(--sp-3);
+  padding: var(--sp-1) var(--sp-2);
+  border-left: 2px solid var(--accent);
+  font-size: var(--fs-2);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.wl-alert .wl-error {
+  margin-top: var(--sp-3);
+}
+
+/* Sources. */
+.wl-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding-top: var(--sp-2);
+  padding-bottom: var(--sp-3);
+}
+.wl-sources a {
+  font-size: var(--fs-2);
+}
+
+/* Narrow sheets: the worked sum steps down one size so it stays on one line, and the
+   peak field takes its own row. */
+@container (max-width: 400px) {
+  .wl-formula {
+    --term-h: calc(var(--fs-3) * 1.6);
+    column-gap: var(--sp-1);
+  }
+  .wl-term-v,
+  .wl-op {
+    font-size: var(--fs-3);
+  }
+  .wl-term-k {
+    letter-spacing: 0.03em;
+  }
+
+  .wl-detail-fields {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+  .wl-field-wide {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: var(--hair);
+    padding-left: var(--sp-4);
+  }
+}
