@@ -1,1 +1,105 @@
-/* signin region: see DESIGN.md. */
+/* Sign-in: the title block, then the form as a left-aligned section of the sheet. */
+
+.wl-signin-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+.wl-signin {
+  flex: 1;
+  display: flex;
+  border-top: var(--line);
+}
+
+.wl-signin-sec {
+  width: 100%;
+  max-width: calc(360px + 2 * var(--sp-4));
+}
+
+.wl-signin-body {
+  padding: 0 var(--sp-4) var(--sp-5);
+}
+
+.wl-signin-body > * {
+  padding-block: var(--sp-3);
+}
+
+.wl-signin-body > * + * {
+  border-top: var(--hair);
+}
+
+.wl-signin-purpose {
+  font-size: var(--fs-3);
+  color: var(--ink);
+}
+
+/* Margin note, like the demo stamp on a draft sheet. */
+.wl-demo-note {
+  font-size: var(--fs-2);
+  color: var(--ink-2);
+}
+
+.wl-demo-note strong {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-label);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.wl-signin-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.wl-signin-welcome {
+  font-size: var(--fs-2);
+  color: var(--ink-2);
+}
+
+.wl-signin-welcome strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.wl-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.wl-field input {
+  width: 100%;
+  min-height: 36px;
+  font-size: var(--fs-3);
+}
+
+.wl-signin-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-top: var(--sp-1);
+}
+
+.wl-signin-actions .wl-primary {
+  min-height: 36px;
+  padding-inline: var(--sp-5);
+}
+
+.wl-signin-body > .wl-signin-error {
+  border-top: 0;
+  margin-top: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+}
+
+@media (min-width: 900px) {
+  .wl-signin-sec {
+    border-right: var(--line);
+  }
+}
