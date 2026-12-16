@@ -1,5 +1,5 @@
 import type { Snapshot } from '../types/contract'
-import { addHours, formatIstDateTime, formatIstTime, formatScore } from '../lib/format'
+import { addHours, formatIstTime, formatScore } from '../lib/format'
 
 type Status = Snapshot['city']['status']
 
@@ -16,34 +16,40 @@ interface Props {
   refreshes: boolean
 }
 
+// 01 CITY: the status band. STANDBY is a bare rule; RAIN WATCH, ALERT and SEVERE fill
+// the field with rain hatching that gets denser as the status rises (band.css). The
+// word and the readouts sit on knockouts so they stay legible over the hatching.
 export function CityBanner({ snapshot, refreshes }: Props) {
   const { status, rain_trigger_max, spots_raining } = snapshot.city
   return (
-    <section className={`wl-banner wl-banner-${status.toLowerCase()}`} aria-label="City status">
-      <div className="wl-banner-status">
-        <span className="wl-banner-label">Delhi</span>
-        <strong data-testid="city-status">{STATUS_LABEL[status]}</strong>
-      </div>
-      <dl className="wl-banner-facts">
-        <div>
-          <dt>Highest rain trigger</dt>
-          <dd>{formatScore(rain_trigger_max)}</dd>
-        </div>
-        <div>
-          <dt>Spots with any rain forecast</dt>
-          <dd>{spots_raining}</dd>
-        </div>
-        <div>
-          <dt>As of</dt>
-          <dd>{formatIstDateTime(snapshot.as_of)}</dd>
-        </div>
-        {refreshes && (
+    <section className={`wl-band wl-band-${status.toLowerCase()}`} aria-labelledby="wl-city-title">
+      <h2 id="wl-city-title" className="wl-band-head wl-sec-title">
+        <span className="wl-sec-num wl-num" aria-hidden="true">
+          01
+        </span>
+        City
+      </h2>
+      <div className="wl-band-field">
+        <p className="wl-band-ko wl-band-status">
+          <strong data-testid="city-status">{STATUS_LABEL[status]}</strong>
+        </p>
+        <dl className="wl-band-ko wl-band-facts">
           <div>
-            <dt>Next update</dt>
-            <dd>about {formatIstTime(addHours(snapshot.as_of, 1))}</dd>
+            <dt className="wl-label">Highest rain trigger</dt>
+            <dd className="wl-num">{formatScore(rain_trigger_max)}</dd>
           </div>
-        )}
-      </dl>
+          <div>
+            <dt className="wl-label">Spots with any rain forecast</dt>
+            <dd className="wl-num">{spots_raining}</dd>
+          </div>
+          {refreshes && (
+            <div>
+              <dt className="wl-label">Next update</dt>
+              <dd className="wl-num">about {formatIstTime(addHours(snapshot.as_of, 1))}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
     </section>
   )
 }

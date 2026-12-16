@@ -1,1 +1,152 @@
-/* band region: see DESIGN.md. */
+/* 01 CITY: the status band (DESIGN.md, signature element 2).
+   A plain head cell, then the field. STANDBY: one --line rule through the field, no fill.
+   RAIN WATCH / ALERT / SEVERE: 45° rain hatching in the status colour, denser as it rises.
+   The status word and the readouts sit on knockouts so they read over the hatching. */
+
+.wl-band {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  /* Hatching: line width and period, per status below. */
+  --band-c: transparent;
+  --band-w: 0px;
+  --band-p: 9px;
+}
+
+.wl-band-head {
+  align-items: center;
+  padding: var(--sp-2) var(--sp-4);
+  border-right: var(--hair);
+  white-space: nowrap;
+}
+
+.wl-band-field {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  /* A pattern, not a surface: 45° lines rising left to right, like driven rain. */
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--band-c) 0 var(--band-w),
+    transparent var(--band-w) var(--band-p)
+  );
+}
+
+.wl-band-rain_watch {
+  --band-c: var(--lv-watch);
+  --band-w: 1px;
+  --band-p: 9px;
+}
+.wl-band-alert {
+  --band-c: var(--lv-high);
+  --band-w: 2px;
+  --band-p: 6px;
+}
+.wl-band-severe {
+  --band-c: var(--lv-critical);
+  --band-w: 3px;
+  --band-p: 5px;
+}
+
+/* Knockout: a solid cell with an ink border. */
+.wl-band-ko {
+  position: relative;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+}
+
+.wl-band-status {
+  display: flex;
+  align-items: center;
+  padding: var(--sp-1) var(--sp-3);
+}
+
+.wl-band-status strong {
+  font-family: var(--font-label);
+  font-size: var(--fs-5);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Readouts: ruled cells on one strip, small-caps label over a mono value. */
+.wl-band-facts {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.wl-band-facts > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--sp-1) var(--sp-3);
+  border-right: var(--hair);
+}
+
+.wl-band-facts > div:last-child {
+  border-right: 0;
+}
+
+.wl-band-facts dd {
+  font-size: var(--fs-3);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* STANDBY: calm. No fill; a single rule runs through the field and the cells sit on it. */
+.wl-band-standby .wl-band-field::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: var(--line);
+}
+
+.wl-band-standby .wl-band-ko {
+  background: var(--bg);
+  border-color: var(--rule-strong);
+}
+
+.wl-band-standby .wl-band-status strong {
+  color: var(--ink-2);
+}
+
+@media (max-width: 899px) {
+  .wl-band {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: var(--line);
+  }
+
+  .wl-band-head {
+    border-right: 0;
+    border-bottom: var(--hair);
+  }
+
+  .wl-band-field {
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .wl-band-facts {
+    flex: 1 1 100%;
+  }
+
+  .wl-band-facts > div {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .wl-band-facts dt {
+    white-space: normal;
+  }
+}
