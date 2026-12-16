@@ -1,0 +1,197 @@
+/* Fonts, reset, shared controls and focus. */
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans-condensed/500.css';
+@import '@fontsource/ibm-plex-sans-condensed/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/600.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-3);
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+[lang='hi'] {
+  font-family: var(--font-deva);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+/* Every number: mono, tabular. */
+.wl-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small-caps label. */
+.wl-label {
+  font-family: var(--font-label);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.wl-hint {
+  font-size: var(--fs-2);
+  color: var(--ink-2);
+}
+
+.wl-error {
+  font-size: var(--fs-2);
+  color: var(--ink);
+  border-left: 2px solid var(--lv-critical);
+  padding: var(--sp-1) var(--sp-2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Buttons: square, ruled, label face. */
+button {
+  font-family: var(--font-label);
+  font-size: var(--fs-2);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  padding: var(--sp-1) var(--sp-3);
+  min-height: 32px;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) linear,
+    color var(--dur) linear,
+    border-color var(--dur) linear;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+button[aria-pressed='true'] {
+  background: var(--invert-bg);
+  color: var(--invert-ink);
+  border-color: var(--invert-bg);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  color: var(--ink-3);
+  border-style: dashed;
+}
+
+.wl-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.wl-primary:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.wl-primary:disabled {
+  background: transparent;
+  border-color: var(--rule-strong);
+  color: var(--ink-3);
+}
+
+/* A text-like button (Close, Sign out, Back). */
+.wl-link {
+  border-color: transparent;
+  color: var(--accent);
+  padding: var(--sp-1) var(--sp-2);
+}
+
+.wl-link:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+input,
+select {
+  font: inherit;
+  font-size: var(--fs-2);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  padding: var(--sp-1) var(--sp-2);
+  min-height: 32px;
+  max-width: 100%;
+}
+
+input[type='number'] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Level shapes (map markers, chips, ledger). */
+.wl-shape {
+  display: block;
+  stroke: var(--marker-stroke);
+  stroke-width: 1.5;
+  stroke-linejoin: miter;
+}
+.wl-shape-low {
+  fill: var(--lv-low);
+}
+.wl-shape-watch {
+  fill: var(--lv-watch);
+}
+.wl-shape-high {
+  fill: var(--lv-high);
+}
+.wl-shape-critical {
+  fill: var(--lv-critical);
+}

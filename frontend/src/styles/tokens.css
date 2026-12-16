@@ -1,0 +1,85 @@
+/* Design tokens. Every colour in the app lives here (see DESIGN.md). */
+
+:root {
+  /* Level colours: one set for both themes, each >= 3:1 on paper and on slate. */
+  --lv-low: #7a818a;
+  --lv-watch: #a97800;
+  --lv-high: #da6a10;
+  --lv-critical: #c8203f;
+  --on-lv-low: #101418;
+  --on-lv-watch: #101418;
+  --on-lv-high: #101418;
+  --on-lv-critical: #ffffff;
+
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-label: 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-deva: 'Noto Sans Devanagari', 'IBM Plex Sans', sans-serif;
+
+  --fs-scale: 1;
+  --fs-1: calc(11px * var(--fs-scale));
+  --fs-2: calc(13px * var(--fs-scale));
+  --fs-3: calc(15px * var(--fs-scale));
+  --fs-4: calc(20px * var(--fs-scale));
+  --fs-5: calc(28px * var(--fs-scale));
+  --track: 0.08em;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  --dur: 120ms;
+  --side-w: 480px;
+
+  /* Paper (light) theme. */
+  --bg: #f3f1ea;
+  --surface: #fbfaf6;
+  --ink: #15191e;
+  --ink-2: #4b535d;
+  --ink-3: #5f6670;
+  --rule: #c9c4b8;
+  --rule-strong: #8e8a80;
+  --accent: #1d5c9e;
+  --on-accent: #ffffff;
+  color-scheme: light;
+
+  --invert-bg: var(--ink);
+  --invert-ink: var(--bg);
+  --report: var(--accent);
+  --marker-stroke: var(--ink);
+  --hair: 1px solid var(--rule);
+  --line: 1px solid var(--rule-strong);
+  --heavy: 2px solid var(--ink);
+}
+
+/* Control room (dark) theme: the system setting, unless the toggle chose paper. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #101418;
+    --surface: #161b21;
+    --ink: #e8e5dc;
+    --ink-2: #a8b0b9;
+    --ink-3: #8a939d;
+    --rule: #2c343d;
+    --rule-strong: #4a545f;
+    --accent: #6faae6;
+    --on-accent: #101418;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #101418;
+  --surface: #161b21;
+  --ink: #e8e5dc;
+  --ink-2: #a8b0b9;
+  --ink-3: #8a939d;
+  --rule: #2c343d;
+  --rule-strong: #4a545f;
+  --accent: #6faae6;
+  --on-accent: #101418;
+  color-scheme: dark;
+}

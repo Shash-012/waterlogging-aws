@@ -1,0 +1,112 @@
+/* 01 title block: a row of ruled fields that wraps on narrow screens. */
+
+.wl-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border-bottom: var(--heavy);
+  background: var(--bg);
+}
+
+.wl-tb-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--sp-2) var(--sp-3);
+  border-right: var(--hair);
+  border-bottom: var(--hair);
+  margin-bottom: -1px;
+  min-width: 0;
+}
+
+.wl-tb-value {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.wl-tb-name {
+  flex: 1 1 260px;
+}
+
+.wl-tb-name h1 {
+  font-size: var(--fs-4);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+.wl-tb-mode {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.wl-tb-mode-replay {
+  color: var(--accent);
+}
+
+/* Segmented controls (view, theme): joined square buttons. */
+.wl-seg {
+  gap: 0;
+}
+
+.wl-seg > button + button {
+  margin-left: -1px;
+}
+
+.wl-seg > button {
+  min-height: 28px;
+  padding: 2px var(--sp-2);
+}
+
+.wl-tb-field select {
+  min-height: 28px;
+  padding: 2px var(--sp-1);
+}
+
+.wl-tb-field .wl-toggle {
+  min-height: 28px;
+  padding: 2px var(--sp-2);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.wl-user {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-family: var(--font-label);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.wl-user strong {
+  font-family: var(--font-sans);
+  font-size: var(--fs-2);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.wl-user .wl-link {
+  min-height: 28px;
+}
+
+@media (max-width: 899px) {
+  .wl-tb-name {
+    flex-basis: 100%;
+  }
+  .wl-tb-field {
+    flex: 1 1 auto;
+  }
+}

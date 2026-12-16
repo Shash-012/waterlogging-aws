@@ -3,6 +3,7 @@ import { MapContainer, Marker, TileLayer, Tooltip } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import type { Hotspot, SnapshotHotspot } from '../types/contract'
 import { markerSvg, type Level } from './levels'
+import type { Theme } from './theme'
 
 const DELHI_CENTER: [number, number] = [28.62, 77.2]
 
@@ -47,15 +48,18 @@ interface Props {
   onSelect?: (id: string) => void
   pumpsById?: Map<string, number>
   reports?: ReportPin[]
+  theme: Theme
 }
 
-export function HotspotMap({ hotspots, scores, selectedId, onSelect, pumpsById, reports }: Props) {
+export function HotspotMap({ hotspots, scores, selectedId, onSelect, pumpsById, reports, theme }: Props) {
   const byId = new Map(hotspots.map((h) => [h.hotspot_id, h]))
   return (
     <MapContainer center={DELHI_CENTER} zoom={11} className="wl-map" scrollWheelZoom>
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        key={theme}
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        url={`https://{s}.basemaps.cartocdn.com/${theme === 'dark' ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`}
+        subdomains="abcd"
       />
       {reports?.map((r) => {
         const h = byId.get(r.hotspot_id)
