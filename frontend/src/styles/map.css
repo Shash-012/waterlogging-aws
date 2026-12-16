@@ -5,7 +5,7 @@
 .wl-map-frame {
   /* OSM tiles muted to a pale sheet (paper) or a slate (control room), so the
      markers carry the colour. Applied to the tile pane only. */
-  --tile-filter: grayscale(1) contrast(0.9) brightness(1.04);
+  --tile-filter: grayscale(1) sepia(0.08) contrast(0.72) brightness(1.12);
   --nl-m: 20px; /* margin band for the tick labels */
   --nl-tick: 5px;
   display: flex;
@@ -134,7 +134,7 @@
 /* ---- Leaflet chrome: square, flat, tokens only. ---- */
 
 .wl-map-frame[data-tiles='dark'] {
-  --tile-filter: grayscale(1) invert(1) brightness(0.85) contrast(0.9);
+  --tile-filter: grayscale(1) invert(1) brightness(0.8) contrast(0.85);
 }
 
 .wl-neat .wl-map .leaflet-tile-pane {

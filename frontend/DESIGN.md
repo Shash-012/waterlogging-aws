@@ -10,7 +10,9 @@ What the numbers mean (from `contract/CONTRACT.md` and `model/README.md`), and h
 visuals carry it:
 
 - **Risk = RainTrigger × Susceptibility.** The detail panel shows the product as a worked line
-  (`0.640 × 0.815 = 0.522 → HIGH`) above two gauges, one per factor.
+  (`0.640 × 0.815 = 0.522 → HIGH`) above two gauges, one per factor. The Susceptibility gauge
+  has the three gauges it is built from (flood history, low-lying, catchment) set in beneath
+  it; the weights are not printed because they are not in the payload.
 - **RainTrigger** is how far the effective intensity sits between I0 (trigger 0) and I1
   (trigger 1). The rain-trigger gauge carries I0 and I1 reference marks at its two ends, so
   the scale reads as "I0 to I1" and the effective intensity is printed under it in mm/h. The
@@ -184,9 +186,14 @@ least 320 px), 01 status band, 06 replay, 03 ranking or 05 detail, 04 pumps. The
    ground-truth `first_report_at`, and the current hour as a vertical accent cursor. The range
    input sits over the chart (same width) so dragging it scrubs the chart. "Replay of <date>"
    is a fixed stamp strip at the top of region 06, boxed like a sheet stamp.
-6. **Map.** CARTO Positron (paper) or Dark Matter (control room), attribution
-   "© OpenStreetMap contributors © CARTO". A 2px neatline frames the map with lat/lon tick
-   labels on its edges (mono, 0.05° steps, updated on move and zoom). Marker shapes are the
+6. **Map.** A muted basemap so the markers carry the colour. CARTO Positron and Dark Matter
+   were the plan, but `basemaps.cartocdn.com` now serves an "API KEY REQUIRED" image without
+   a key, so the map uses OpenStreetMap standard tiles with a CSS `filter` on the tile pane
+   only (`--tile-filter` in `map.css`): greyscale, low contrast and slightly warm for paper;
+   greyscale and inverted for control room. Attribution "© OpenStreetMap contributors". A 2px neatline frames the map with lat/lon tick
+   labels on its edges (mono, an adaptive 0.01° to 1° step with at least 64 px between
+   labels, 0.05° at the default view; updated on move and zoom). Latitude labels on the left
+   and right edges are set vertically, as in a printed sheet's margin. Marker shapes are the
    level shapes in the level colour with a hard 1.5px `--ink` outline. CRITICAL markers carry
    one slow ripple ring (2.4 s, ease-out, scale 1 → 2.2, fading out). Ground-truth rings stay
    dashed in `--report`. Pumped spots get a small square badge with the pump count in mono.
