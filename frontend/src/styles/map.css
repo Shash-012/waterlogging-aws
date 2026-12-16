@@ -1,1 +1,342 @@
-/* map region: see DESIGN.md. */
+/* 02 MAP: the map inside a neatline (DESIGN.md, signature element 6).
+   .wl-map-frame is sized by layout.css; here it becomes the sheet margin that carries
+   the lat/lon tick labels around a 2px ink neatline. */
+
+.wl-map-frame {
+  /* OSM tiles muted to a pale sheet (paper) or a slate (control room), so the
+     markers carry the colour. Applied to the tile pane only. */
+  --tile-filter: grayscale(1) contrast(0.9) brightness(1.04);
+  --nl-m: 20px; /* margin band for the tick labels */
+  --nl-tick: 5px;
+  display: flex;
+  flex-direction: column;
+  padding: var(--nl-m);
+  background: var(--bg);
+}
+
+.wl-neat {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border: var(--heavy);
+  /* Keep Leaflet's pane z-indexes inside the map. */
+  isolation: isolate;
+}
+
+.wl-map {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- Neatline ticks: drawn in the margin, outside the 2px rule. ---- */
+
+.wl-nl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wl-nl-tick {
+  position: absolute;
+  font-size: var(--fs-1);
+  line-height: 1;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.wl-nl-tick::before {
+  content: '';
+  position: absolute;
+  background: var(--ink);
+}
+
+.wl-nl-tick > span {
+  position: absolute;
+}
+
+/* Top and bottom edges: longitude. */
+.wl-nl-n,
+.wl-nl-s {
+  width: 0;
+  height: var(--nl-m);
+}
+.wl-nl-n {
+  bottom: calc(100% + 2px);
+}
+.wl-nl-s {
+  top: calc(100% + 2px);
+}
+.wl-nl-n::before,
+.wl-nl-s::before {
+  left: -0.5px;
+  width: 1px;
+  height: var(--nl-tick);
+}
+.wl-nl-n::before {
+  bottom: 0;
+}
+.wl-nl-s::before {
+  top: 0;
+}
+.wl-nl-n > span,
+.wl-nl-s > span {
+  left: 0;
+  translate: -50% 0;
+}
+.wl-nl-n > span {
+  bottom: calc(var(--nl-tick) + 2px);
+}
+.wl-nl-s > span {
+  top: calc(var(--nl-tick) + 2px);
+}
+
+/* Left and right edges: latitude, set along the edge as on a printed sheet. */
+.wl-nl-w,
+.wl-nl-e {
+  height: 0;
+  width: var(--nl-m);
+}
+.wl-nl-w {
+  right: calc(100% + 2px);
+}
+.wl-nl-e {
+  left: calc(100% + 2px);
+}
+.wl-nl-w::before,
+.wl-nl-e::before {
+  top: -0.5px;
+  height: 1px;
+  width: var(--nl-tick);
+}
+.wl-nl-w::before {
+  right: 0;
+}
+.wl-nl-e::before {
+  left: 0;
+}
+.wl-nl-w > span,
+.wl-nl-e > span {
+  top: 0;
+  writing-mode: vertical-rl;
+}
+.wl-nl-w > span {
+  right: calc(var(--nl-tick) + 2px);
+  /* Reads bottom to top. */
+  rotate: 180deg;
+  translate: 0 -50%;
+}
+.wl-nl-e > span {
+  left: calc(var(--nl-tick) + 2px);
+  translate: 0 -50%;
+}
+
+/* ---- Leaflet chrome: square, flat, tokens only. ---- */
+
+.wl-map-frame[data-tiles='dark'] {
+  --tile-filter: grayscale(1) invert(1) brightness(0.85) contrast(0.9);
+}
+
+.wl-neat .wl-map .leaflet-tile-pane {
+  filter: var(--tile-filter);
+}
+
+.wl-neat .wl-map.leaflet-container {
+  background: var(--bg);
+  font-family: var(--font-label);
+  font-size: var(--fs-2);
+}
+
+.wl-neat .wl-map.leaflet-container .leaflet-bar {
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.wl-neat .wl-map.leaflet-container .leaflet-bar a,
+.wl-neat .wl-map.leaflet-container .leaflet-bar a:hover {
+  width: 28px;
+  height: 28px;
+  line-height: 26px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-3);
+  font-weight: 500;
+  text-indent: 0;
+}
+
+.wl-neat .wl-map.leaflet-container .leaflet-bar a:last-child {
+  border-bottom: 0;
+}
+
+.wl-neat .wl-map.leaflet-container .leaflet-bar a:hover {
+  background: var(--invert-bg);
+  color: var(--invert-ink);
+}
+
+.wl-neat .wl-map.leaflet-container .leaflet-bar a.leaflet-disabled {
+  background: var(--surface);
+  color: var(--ink-3);
+}
+
+.wl-neat .wl-map.leaflet-container .leaflet-control-attribution {
+  background: var(--surface);
+  color: var(--ink-2);
+  border-top: 1px solid var(--rule-strong);
+  border-left: 1px solid var(--rule-strong);
+  font-family: var(--font-label);
+  font-size: var(--fs-1);
+  line-height: 1.35;
+  padding: 1px var(--sp-1);
+}
+
+.wl-neat .wl-map.leaflet-container .leaflet-control-attribution a {
+  color: var(--ink-2);
+}
+
+.wl-neat .wl-map.leaflet-container .leaflet-control-attribution a:hover {
+  color: var(--accent);
+}
+
+.wl-neat .wl-map.leaflet-container .leaflet-control-scale {
+  margin-bottom: var(--sp-2);
+  margin-left: var(--sp-2);
+}
+
+.wl-neat .wl-map.leaflet-container .leaflet-control-scale-line {
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-top: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-1);
+  line-height: 1.2;
+  padding: 1px var(--sp-1) 0;
+  text-shadow: none;
+}
+
+/* Tooltips: a square ruled label, no arrow, no shadow. */
+.wl-neat .wl-map.leaflet-container .leaflet-tooltip {
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: var(--fs-2);
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 2px var(--sp-2);
+  white-space: nowrap;
+}
+
+.wl-neat .wl-map.leaflet-container .leaflet-tooltip::before {
+  display: none;
+}
+
+.wl-tip-level,
+.wl-tip-pumps {
+  margin-left: var(--sp-2);
+  padding-left: var(--sp-2);
+  border-left: var(--hair);
+}
+
+.wl-tip-level {
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: var(--track);
+}
+
+.wl-tip-pumps {
+  font-size: var(--fs-1);
+}
+
+/* ---- Markers ---- */
+
+.wl-marker {
+  background: none;
+  border: 0;
+}
+
+.wl-marker .wl-shape {
+  position: relative;
+  z-index: 1;
+}
+
+/* Selected: larger icon (HotspotMap) framed by a square accent rule. */
+.wl-marker-selected::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+/* CRITICAL: one slow ripple ring, the only loop on the sheet. */
+.wl-ripple {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--lv-critical);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: wl-ripple 2.4s ease-out infinite;
+}
+
+@keyframes wl-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-ripple {
+    display: none;
+  }
+}
+
+/* Pump count: a small square badge at the top right of the shape. */
+.wl-pump-badge {
+  position: absolute;
+  z-index: 2;
+  top: -7px;
+  right: -9px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 2px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  line-height: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.wl-marker-selected .wl-pump-badge {
+  top: -9px;
+  right: -11px;
+}
+
+/* Ground-truth report: dashed ring in --report. */
+.wl-report-ring {
+  background: none;
+  border: 0;
+}
+
+.wl-report-ring-c {
+  fill: none;
+  stroke: var(--report);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
