@@ -13,7 +13,8 @@
   flex-direction: column;
   justify-content: center;
   gap: 2px;
-  padding: var(--sp-2) var(--sp-3);
+  flex: 1 0 auto;
+  padding: var(--sp-2) 10px;
   border-right: var(--hair);
   border-bottom: var(--hair);
   margin-bottom: -1px;
@@ -30,7 +31,7 @@
 }
 
 .wl-tb-name {
-  flex: 1 1 260px;
+  flex: 2 0 auto;
 }
 
 .wl-tb-name h1 {
@@ -105,8 +106,5 @@
 @media (max-width: 899px) {
   .wl-tb-name {
     flex-basis: 100%;
-  }
-  .wl-tb-field {
-    flex: 1 1 auto;
   }
 }

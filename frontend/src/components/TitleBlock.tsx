@@ -22,12 +22,13 @@ export function TitleBlock({ children }: Props) {
   return (
     <header className="wl-title">
       <div className="wl-tb-field wl-tb-name">
-        <span className="wl-label">Early warning system</span>
+        <span className="wl-label">Flood control room</span>
         <h1>Delhi Waterlogging Early Warning</h1>
       </div>
-      <Field label="Area">DELHI · NCT</Field>
-      <Field label="Map centre">
-        <span className="wl-num">28.62°N 77.20°E</span>
+      <Field label="DELHI · NCT">
+        <span className="wl-num" title="Map centre">
+          28.62°N 77.20°E
+        </span>
       </Field>
       {children}
     </header>

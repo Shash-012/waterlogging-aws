@@ -1,5 +1,6 @@
 import type { Snapshot } from '../types/contract'
-import { addHours, formatIstTime, formatScore } from '../lib/format'
+import { addHours, formatIstTime } from '../lib/format'
+import { score3 } from './num'
 
 type Status = Snapshot['city']['status']
 
@@ -36,7 +37,7 @@ export function CityBanner({ snapshot, refreshes }: Props) {
         <dl className="wl-band-ko wl-band-facts">
           <div>
             <dt className="wl-label">Highest rain trigger</dt>
-            <dd className="wl-num">{formatScore(rain_trigger_max)}</dd>
+            <dd className="wl-num">{score3(rain_trigger_max)}</dd>
           </div>
           <div>
             <dt className="wl-label">Spots with any rain forecast</dt>

@@ -1,18 +1,5 @@
 /* 03 RANKING: the ledger, plus the level chip it shares with 04 and 05 (DESIGN.md). */
 
-/* Visually hidden, still read by screen readers. */
-.wl-vis-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* Level chip: square, ruled in the level colour, label face. CRITICAL is filled. */
 .wl-chip {
   --chip: var(--lv-low);
