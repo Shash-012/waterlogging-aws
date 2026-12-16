@@ -17,11 +17,6 @@
   --font-deva: 'Noto Sans Devanagari', 'IBM Plex Sans', sans-serif;
 
   --fs-scale: 1;
-  --fs-1: calc(11px * var(--fs-scale));
-  --fs-2: calc(13px * var(--fs-scale));
-  --fs-3: calc(15px * var(--fs-scale));
-  --fs-4: calc(20px * var(--fs-scale));
-  --fs-5: calc(28px * var(--fs-scale));
   --track: 0.08em;
 
   --sp-1: 4px;
@@ -53,6 +48,17 @@
   --hair: 1px solid var(--rule);
   --line: 1px solid var(--rule-strong);
   --heavy: 2px solid var(--ink);
+}
+
+/* Type scale. Declared again on .wl-present so its larger --fs-scale (layout.css)
+   is picked up: a custom property's var() resolves where it is declared. */
+:root,
+.wl-present {
+  --fs-1: calc(11px * var(--fs-scale));
+  --fs-2: calc(13px * var(--fs-scale));
+  --fs-3: calc(15px * var(--fs-scale));
+  --fs-4: calc(20px * var(--fs-scale));
+  --fs-5: calc(28px * var(--fs-scale));
 }
 
 /* Control room (dark) theme: the system setting, unless the toggle chose paper. */

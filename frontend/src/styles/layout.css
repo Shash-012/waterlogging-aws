@@ -9,6 +9,8 @@
 
 .wl-present {
   --fs-scale: 1.3;
+  /* Larger type needs a wider ledger. */
+  --side-w: 620px;
 }
 
 .wl-sheet {
@@ -37,6 +39,7 @@
 }
 .wl-r-side {
   grid-area: side;
+  position: relative; /* holds absolutely placed hidden labels inside the scroll box */
   min-width: 0;
   display: flex;
   flex-direction: column;
