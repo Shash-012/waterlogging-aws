@@ -1,1 +1,121 @@
-/* pumps region: see DESIGN.md. */
+/* 04 PUMPS: pump count, plan status and a strip board of assignments (DESIGN.md). */
+
+.wl-pumps .wl-sec-aside {
+  font-family: var(--font-label);
+  font-weight: 600;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.wl-pumps-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.wl-pumps-input {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.wl-pumps-input input {
+  width: calc(var(--fs-3) * 4.2);
+  font-size: var(--fs-3);
+  font-weight: 600;
+  text-align: right;
+}
+
+.wl-pumps-status {
+  font-size: var(--fs-2);
+  color: var(--ink-2);
+}
+
+/* Strip board: one ruled strip per spot, the pump count boxed on the left. */
+.wl-strips {
+  border-top: var(--hair);
+}
+
+.wl-strip {
+  --lv-rule: transparent;
+  display: grid;
+  grid-template-columns: calc(var(--fs-4) * 1.8) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--sp-2);
+  min-height: 36px;
+  padding: 0 var(--sp-4) 0 calc(var(--sp-4) - 2px);
+  border-left: 2px solid var(--lv-rule);
+  border-bottom: var(--hair);
+}
+.wl-strip-high {
+  --lv-rule: var(--lv-high);
+}
+.wl-strip-critical {
+  --lv-rule: var(--lv-critical);
+}
+
+.wl-strip-n {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: var(--sp-2);
+  border-right: var(--hair);
+  font-size: var(--fs-4);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.wl-strip-shape {
+  display: inline-block;
+  vertical-align: -1px;
+  margin: 0 var(--sp-2);
+}
+.wl-strip-shape-first {
+  margin-left: 0;
+}
+.wl-strip-shape svg {
+  display: inline-block;
+}
+
+/* "→ ◆ Name": the arrow is part of the text run (see PumpPanel). */
+.wl-strip-to,
+.wl-strip-name {
+  font-size: var(--fs-2);
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* HIGH-or-above spots left without a pump. */
+.wl-pumps-warn {
+  margin-top: var(--sp-4);
+  border-top: var(--hair);
+  border-left: 2px solid var(--lv-critical);
+}
+
+.wl-pumps-warn-head {
+  display: block;
+  padding: var(--sp-2) var(--sp-4) var(--sp-2) calc(var(--sp-4) - 2px);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-2);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.wl-strips-unassigned .wl-strip {
+  border-left: 0;
+}
+.wl-strips-unassigned .wl-strip-n {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.wl-strips-unassigned .wl-strip:last-child {
+  border-bottom: 0;
+}
